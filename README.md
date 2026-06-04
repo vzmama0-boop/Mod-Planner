@@ -1,4 +1,4 @@
-# Mod-Planner
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -6,131 +6,87 @@
 <title>ModPlanner</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
-
 body{
+    font-family: Arial;
     background:#111;
     color:white;
     display:flex;
     justify-content:center;
     align-items:center;
-    min-height:100vh;
-    padding:20px;
+    height:100vh;
+    margin:0;
 }
 
 .container{
-    width:100%;
-    max-width:500px;
     background:#1b1b1b;
-    padding:25px;
-    border-radius:15px;
-}
-
-h1{
-    text-align:center;
-    margin-bottom:20px;
-}
-
-.input-group{
-    margin-bottom:15px;
-}
-
-label{
-    display:block;
-    margin-bottom:5px;
+    padding:20px;
+    border-radius:12px;
+    width:320px;
 }
 
 input{
     width:100%;
     padding:10px;
+    margin:5px 0 10px 0;
+    border-radius:6px;
     border:none;
-    border-radius:8px;
 }
 
 button{
     width:100%;
-    padding:12px;
+    padding:10px;
     border:none;
-    border-radius:8px;
+    border-radius:6px;
     cursor:pointer;
-    margin-top:10px;
-    font-size:16px;
-}
-
-.calculate{
     background:white;
     color:black;
+    font-weight:bold;
 }
 
 .result{
-    margin-top:20px;
+    margin-top:15px;
     text-align:center;
-}
-
-.total{
-    font-size:28px;
-    font-weight:bold;
-    margin-top:10px;
+    font-size:20px;
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h1>🚗 ModPlanner</h1>
+    <h2>🚗 ModPlanner</h2>
 
-    <div class="input-group">
-        <label>Wheels (RM)</label>
-        <input type="number" id="wheels" placeholder="2500">
-    </div>
+    <label>Wheels</label>
+    <input id="wheels" type="number">
 
-    <div class="input-group">
-        <label>Suspension (RM)</label>
-        <input type="number" id="suspension" placeholder="1800">
-    </div>
+    <label>Suspension</label>
+    <input id="suspension" type="number">
 
-    <div class="input-group">
-        <label>Bodykit (RM)</label>
-        <input type="number" id="bodykit" placeholder="1200">
-    </div>
+    <label>Bodykit</label>
+    <input id="bodykit" type="number">
 
-    <div class="input-group">
-        <label>Paint (RM)</label>
-        <input type="number" id="paint" placeholder="3000">
-    </div>
+    <label>Paint</label>
+    <input id="paint" type="number">
 
-    <div class="input-group">
-        <label>Exhaust (RM)</label>
-        <input type="number" id="exhaust" placeholder="900">
-    </div>
+    <label>Exhaust</label>
+    <input id="exhaust" type="number">
 
-    <button class="calculate" onclick="calculateMods()">
-        Calculate Budget
-    </button>
+    <button onclick="calc()">Calculate</button>
 
-    <div class="result">
-        <p>Total Build Cost</p>
-        <div class="total" id="total">RM 0</div>
-    </div>
+    <div class="result" id="result">RM 0</div>
 </div>
 
 <script>
-function calculateMods() {
-    const wheels = Number(document.getElementById("wheels").value) || 0;
-    const suspension = Number(document.getElementById("suspension").value) || 0;
-    const bodykit = Number(document.getElementById("bodykit").value) || 0;
-    const paint = Number(document.getElementById("paint").value) || 0;
-    const exhaust = Number(document.getElementById("exhaust").value) || 0;
+function calc(){
+    let wheels = Number(document.getElementById("wheels").value || 0);
+    let suspension = Number(document.getElementById("suspension").value || 0);
+    let bodykit = Number(document.getElementById("bodykit").value || 0);
+    let paint = Number(document.getElementById("paint").value || 0);
+    let exhaust = Number(document.getElementById("exhaust").value || 0);
 
-    const total = wheels + suspension + bodykit + paint + exhaust;
+    let total = wheels + suspension + bodykit + paint + exhaust;
 
-    document.getElementById("total").innerText =
-        "RM " + total.toLocaleString();
+    document.getElementById("result").innerText = "RM " + total;
 }
 </script>
 
